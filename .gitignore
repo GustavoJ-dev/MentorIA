@@ -1,0 +1,32 @@
+# Maven
+target/
+*.log
+!.mvn/wrapper/maven-wrapper.jar
+
+# IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# Java
+*.class
+hs_err_pid*
+
+# IDEs
+.vscode/
+.settings/
+.classpath
+.project
+
+# Sistema
+Thumbs.db
+.DS_Store
+
+# Segredos
+.env
+
+# Logs, ambiente e configs locais
+.env.*
+continue-config.yaml

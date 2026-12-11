@@ -1,0 +1,29 @@
+name: MentorIA
+version: 1.0.0
+schema: v1
+
+models:
+  - name: Qwen 2.5 Coder 7B (local)
+    provider: ollama
+    model: qwen2.5-coder:7b
+    roles:
+      - chat
+      - edit
+      - apply
+    capabilities:
+      - tool_use
+    defaultCompletionOptions:
+      contextLength: 8192
+      temperature: 0.2
+
+mcpServers:
+  - name: MentorIA
+    # Substitua pelo caminho absoluto do java.exe (JDK 21+) na sua maquina
+    command: 'C:\Caminho\Para\Seu\jdk-21\bin\java.exe'
+    args:
+      - '-Xmx256m'
+      - '-Dfile.encoding=UTF-8'
+      - '-jar'
+      # Substitua pelo caminho absoluto do MentorIA.jar gerado na pasta target
+      - 'C:\Caminho\Para\O\Projeto\MentorIA\target\MentorIA.jar'
+    connectionTimeout: 60000
