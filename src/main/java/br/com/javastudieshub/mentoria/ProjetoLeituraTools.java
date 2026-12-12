@@ -6,12 +6,16 @@ import org.springframework.stereotype.Component;
 
 /**
  * Ferramentas expostas ao modelo. Todas somente leitura.
- * A logica fica em LeitorDeProjeto (Java puro, facil de testar).
  */
 @Component
 public class ProjetoLeituraTools {
 
-    private final LeitorDeProjeto leitor = new LeitorDeProjeto();
+    private final LeitorDeProjeto leitor;
+
+    public ProjetoLeituraTools(LeitorDeProjeto leitor) {
+
+        this.leitor = leitor;
+    }
 
     @Tool(description = "Lista a arvore de pastas e arquivos de um projeto. Use primeiro, para conhecer a estrutura.")
     public String listarArquivos(

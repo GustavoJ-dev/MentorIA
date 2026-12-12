@@ -1,5 +1,7 @@
 package br.com.javastudieshub.mentoria;
 
+import org.springframework.stereotype.Component;
+
 import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
@@ -22,6 +24,7 @@ import java.util.stream.Stream;
  * Leitura de projetos. Esta classe nunca escreve, move ou apaga nada.
  * Os limites existem porque um modelo local pequeno tem pouco contexto.
  */
+@Component
 public class LeitorDeProjeto {
 
     static final int MAX_ITENS_ARVORE = 300;

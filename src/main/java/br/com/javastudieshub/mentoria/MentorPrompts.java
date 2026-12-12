@@ -30,4 +30,6 @@ public class MentorPrompts {
             throw new UncheckedIOException("Prompt nao encontrado no jar", e);
         }
     }
+
+
 }
