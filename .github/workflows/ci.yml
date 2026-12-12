@@ -32,5 +32,5 @@ jobs:
         run: java --version
 
       - name: Build and run tests
-        run: mvn --bacth-mode --no-transfer-progress clean verify
+        run: mvn --batch-mode --no-transfer-progress clean verify
 
