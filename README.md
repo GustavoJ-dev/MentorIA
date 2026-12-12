@@ -30,6 +30,25 @@ O servidor expõe ferramentas seguras de leitura via transporte **STDIO**:
 
 ---
 
+## 🔄 Integração Contínua (GitHub Actions)
+
+O projeto possui um workflow de **CI (Continuous Integration)** em [`.github/workflows/ci.yml`](./.github/workflows/ci.yml), executado automaticamente em:
+
+- **Push** para a branch `master`;
+- **Pull Requests** direcionados à branch `master`;
+- Execução manual pela aba **Actions** do GitHub (*Run workflow*).
+
+O pipeline roda em um ambiente Ubuntu hospedado pelo GitHub e realiza:
+
+1. Checkout do código do repositório;
+2. Configuração do **Temurin JDK 21**;
+3. Cache das dependências Maven;
+4. Execução de `mvn --batch-mode --no-transfer-progress clean verify`, compilando o projeto e executando os testes.
+
+Essa etapa ajuda a identificar erros de compilação e testes quebrados antes de integrar alterações. O projeto utiliza CI para validação; **não há etapa de deploy ou publicação de imagem/container**, pois isso não faz parte do fluxo atual.
+
+---
+
 ## 🚀 Passo a Passo de Instalação e Configuração
 
 ### 1. Instalar o Ollama e baixar o modelo local
@@ -38,7 +57,7 @@ Instale o [Ollama](https://ollama.com) e baixe o modelo otimizado para código e
 ```bash
 ollama pull qwen2.5-coder:7b
 ```
-*(Alternativa recomendada caso queira chamadas de ferramentas ainda mais nativas: `ollama pull llama3.1:8b`)*.
+*(Alternativa recomendada caso queira chamadas de ferramentas ainda mais nativas: `ollama pull llama3.1:8b`).*
 
 ---
 
@@ -46,7 +65,7 @@ ollama pull qwen2.5-coder:7b
 Clone este projeto e compile o pacote executável:
 
 ```bash
-git clone https://github.com
+git clone https://github.com/GustavoJ-dev/MentorIA.git
 cd MentorIA
 mvn clean package
 ```
@@ -60,7 +79,7 @@ O arquivo final será gerado em:
 
 ### 3. Configurar na IDE (Extensão Continue)
 1. Instale a extensão **Continue** no **IntelliJ IDEA** ou **VS Code**.
-2. Abra o arquivo de configuração global do Continue (`%USERPROFILE%\.continue\config.yaml` no Windows ou `~/.continue/config.yaml` no Linux/Mac).
+2. Abra o arquivo de configuração global do Continue (`%USERPROFILE%\\.continue\\config.yaml` no Windows ou `~/.continue/config.yaml` no Linux/Mac).
 3. Copie o conteúdo do arquivo [`continue-config.example.yaml`](./continue-config.example.yaml) deste repositório e substitua os caminhos pelos diretórios reais da sua máquina:
     * `command`: caminho absoluto para o `java.exe` do seu JDK 21.
     * `args`: caminho absoluto para o `MentorIA.jar` dentro da pasta `target`.
@@ -78,7 +97,7 @@ O arquivo final será gerado em:
 3. Envie sua dúvida informando o caminho do projeto que deseja analisar:
 
 ```text
-/mentor-arquitetura Analise a estrutura em C:\meus-projetos\minha-api e me guie passo a passo sobre como implementar autenticação JWT seguindo as melhores práticas.
+/mentor-arquitetura Analise a estrutura em C:\\meus-projetos\\minha-api e me guie passo a passo sobre como implementar autenticação JWT seguindo as melhores práticas.
 ```
 
 ---
@@ -91,7 +110,7 @@ O arquivo final será gerado em:
     3. Se preferir, teste também o modelo `llama3.1:8b` no Ollama.
 * **Servidor MCP falhou ao conectar:**
     * Verifique se você rodou `mvn clean package` e se o caminho do `MentorIA.jar` no `config.yaml` está escrito exatamente igual ao arquivo na pasta `target` (sem extensões duplicadas).
-    * Consulte os logs internos do servidor em `%USERPROFILE%\.mentoria\mentoria.log`.
+    * Consulte os logs internos do servidor em `%USERPROFILE%\\.mentoria\\mentoria.log`.
 * **Lentidão ou alto consumo de RAM:**
     * O modelo `qwen2.5-coder:7b` utiliza cerca de 4,7 GB de RAM apenas durante o processamento e é descarregado automaticamente após 5 minutos de inatividade. Em máquinas com 8 GB de RAM, reduza `contextLength` para `4096` no `config.yaml` ou utilize o modelo `llama3.2:3b`.
 
